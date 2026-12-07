@@ -250,6 +250,22 @@ video.mir{transform:scaleX(-1)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;justify-content:center}
 .panel{position:static}
 :root{--hh:72px}
+.guideLink{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px;border:0;border-radius:99px;background:color-mix(in srgb,var(--pk1) 30%,var(--card));color:#b03a5b;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.guideLink:hover{background:color-mix(in srgb,var(--pk1) 50%,var(--card))}
+.guide{max-width:760px;margin:0 auto}
+.gsteps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.gsteps li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:24px;padding:18px 20px;box-shadow:0 4px 0 var(--line)}
+.gsteps h3{margin:2px 0 4px;font-size:18px}.gsteps p{margin:0;color:var(--soft);line-height:1.55}
+.gsteps code{background:color-mix(in srgb,var(--pk1) 25%,var(--card));padding:1px 6px;border-radius:6px;font-size:.92em}
+.gn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,var(--pk1),var(--pk2));color:#4a2433;font-weight:700;font-size:18px;box-shadow:0 3px 0 var(--pkd)}
+.gtips{margin-top:18px}.gtips h3{margin:0 0 6px}.gtips ul{margin:0;padding-left:20px;color:var(--soft);line-height:1.7}
+.myacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--pk1) 25%,var(--card));border:2px dashed var(--pk2)}
+.ma{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 11px;border:0;border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:center;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.ma:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--line)}.ma:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+.ma b{font-size:14px;font-weight:600;line-height:1.15}.ma small{font-size:11.5px;line-height:1.2;opacity:.72}
+.mai{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--pk1) 45%,#fff);color:#b03a5b}
+.ma-up{background:linear-gradient(180deg,var(--pk1),var(--pk2));color:#4a2433;box-shadow:0 3px 0 var(--pkd)}.ma-up:hover{box-shadow:0 5px 0 var(--pkd)}.ma-up .mai{background:#fffa}
+.ma:focus-visible{outline:3px solid #b03a5b;outline-offset:2px}
 @media(min-width:901px){
  .stuL{position:sticky;top:calc(var(--hh) + 12px)}
  .canvasWrap{min-height:0}
@@ -548,11 +564,16 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
         <label class="tog" style="margin-bottom:6px"><input type="checkbox" id="cutOn" checked> Die-cut sticker look</label>
         <div class="chips" id="stkCats" style="margin-bottom:10px"></div>
         <div id="mineBox" hidden>
-          <div class="row"><button class="btn sm" id="myAdd">Upload pictures</button><button class="btn alt sm" id="myExport">Share pack</button><button class="btn alt sm" id="myImport">Open a pack</button></div>
+          <div class="myacts" role="group" aria-label="My sticker tools">
+            <button class="ma ma-up" id="myAdd"><span class="mai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><b>Upload pictures</b><small>Turn photos into stickers</small></button>
+            <button class="ma" id="myExport"><span class="mai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4m-7.4 6.8 7.4 4.4"/></svg></span><b>Share pack</b><small>Send to a friend or device</small></button>
+            <button class="ma" id="myImport"><span class="mai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5m-2.5-2.5h5"/></svg></span><b>Open a pack</b><small>Add stickers from a file</small></button>
+          </div>
           <span class="lbl">Remove white background</span>
           <div class="chips" id="myLvl"><button class="chip" data-lvl="0" aria-pressed="false">Off</button><button class="chip" data-lvl="1" aria-pressed="true">Gentle</button><button class="chip" data-lvl="2" aria-pressed="false">Strong</button></div>
           <label class="tog" style="margin-top:10px"><input type="checkbox" id="mineFrame"> Put my stickers around the photos</label>
-          <p class="hint" id="myHint">Gentle clears plain white and keeps a soft glow. Strong also clears coloured glow, best for dark or bold pictures. Share pack saves all your stickers in one file to send to friends; they tap Open a pack to get them too.</p>
+          <p class="hint" id="myHint">Gentle clears plain white and keeps a soft glow. Strong also clears coloured glow, best for dark or bold pictures.</p>
+          <button class="guideLink" data-go="guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.4M12 17h.01"/></svg>How to move or share your stickers</button>
           <input type="file" id="myFile" accept="image/*" multiple hidden><input type="file" id="packFile" accept=".json,application/json" hidden>
         </div>
         <div class="stk" id="stk"></div>
@@ -603,6 +624,28 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 </section>
 
 <!-- GALLERY -->
+<section class="screen" id="s-guide">
+  <div class="guide">
+    <button class="btn alt sm" data-go="studio">← Back to decorating</button>
+    <h1 style="margin-top:18px">Take your stickers anywhere</h1>
+    <p class="lead">Your stickers live in this browser only. Save them as a pack and you can open them on another phone or laptop, or give them to friends.</p>
+    <ol class="gsteps">
+      <li><span class="gn">1</span><div><h3>Make your stickers</h3><p>Go to Decorate, then Stickers, then <b>My stickers</b>. Tap <b>Upload pictures</b>. Pick <b>Gentle</b> for pictures on a white background, or <b>Strong</b> for bold or dark ones.</p></div></li>
+      <li><span class="gn">2</span><div><h3>Save them as a pack</h3><p>Tap <b>Share pack</b>. You get one file, <code>my-sticker-pack.json</code>, with all your stickers inside.</p></div></li>
+      <li><span class="gn">3</span><div><h3>Put the pack on Google Drive</h3><p>Open Google Drive and upload the file. Tap the three dots, then <b>Share</b>. Under General access choose <b>Anyone with the link</b>, then <b>Copy link</b>.</p></div></li>
+      <li><span class="gn">4</span><div><h3>Send the link</h3><p>Paste the link to yourself or a friend on WhatsApp, LINE or email. Only people with the link can open it.</p></div></li>
+      <li><span class="gn">5</span><div><h3>Open it on the other device</h3><p>Open the Drive link and download the file. Then go to Decorate, Stickers, <b>My stickers</b>, tap <b>Open a pack</b> and pick the file. Your stickers appear right away.</p></div></li>
+    </ol>
+    <div class="card gtips"><h3>Good to know</h3><ul>
+      <li>Added new stickers? Save a fresh pack so your backup stays up to date.</li>
+      <li>Clearing your browser data removes your stickers, so keep the pack file somewhere safe.</li>
+      <li>Opening the same pack twice won’t make copies.</li>
+      <li>Only share pictures you’re allowed to share.</li>
+    </ul></div>
+    <div class="go" style="margin-top:22px"><button class="btn" data-go="studio">Start decorating</button></div>
+  </div>
+</section>
+
 <section class="screen" id="s-gallery">
   <h1>Your booth gallery</h1>
   <p class="lead">Every strip you save lands here. It stays in this browser, so download the ones you love.</p>
