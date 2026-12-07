@@ -1004,7 +1004,7 @@ function go(id){if(id=='layout'){if(cur!='setup')go('setup');openLay();return}
  cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==id));
  if(id=='booth')startCam();else stopCam();
  if(id=='setup')drawSetup();if(id=='studio'){syncStudio();fitCanvas()}if(id=='save')makeFinal();if(id=='gallery')drawGallery();
- try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo({top:0})}
+ try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo({top:0})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(b.dataset.go)});
 const updNav=()=>{const has=S.photos.some(Boolean);$('#navStudio').disabled=!has;$('#navSave').disabled=!has;$('#toStudio').disabled=!has};
 
