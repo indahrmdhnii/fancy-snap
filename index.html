@@ -248,7 +248,26 @@ video.mir{transform:scaleX(-1)}
 #cv{max-width:100%;max-height:84vh;touch-action:none;cursor:grab;border-radius:4px;box-shadow:0 18px 30px -12px #3a2e2866;background:#fff}
 #cv.pen{cursor:crosshair}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;justify-content:center}
-.panel{position:sticky;top:86px}
+.panel{position:static}
+:root{--hh:72px}
+@media(min-width:901px){
+ .stuL{position:sticky;top:calc(var(--hh) + 12px)}
+ .canvasWrap{min-height:0}
+ #cv{max-height:calc(100vh - var(--hh) - 200px)}
+ .setup .p{top:calc(var(--hh) + 12px)}
+ .preview canvas{max-height:calc(100vh - var(--hh) - 190px)}
+ .booth .stage{position:sticky;top:calc(var(--hh) + 12px)}
+ .stage .vbox{max-height:calc(100vh - var(--hh) - 140px)}
+ .save .pv{position:sticky;top:calc(var(--hh) + 12px)}
+ .save .pv img,#liveCv{max-height:calc(100vh - var(--hh) - 90px)}
+}
+@media(max-width:900px){
+ .canvasWrap{position:sticky;top:var(--hh);z-index:6;min-height:0;padding:10px;border-radius:0 0 24px 24px;box-shadow:0 12px 18px -14px #3a2e2866}
+ #cv{max-height:38vh}
+ .stuL{display:contents}
+ .stuL .toolbar{order:-1}
+ .stuL .hint{display:none}
+}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin:-4px -4px 12px}
 .tabs button{flex:none;border:0;background:none;padding:8px 13px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--soft);min-height:40px}
 .tabs button[aria-selected=true]{background:var(--acc);color:var(--onacc)}
@@ -374,7 +393,7 @@ html[data-skin=daisy] #splash .b1{background:#fff2a8}html[data-skin=daisy] #spla
 footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 @media(max-width:900px){.studio,.booth,.save{grid-template-columns:minmax(0,1fr)}.panel{position:static}
 .setup{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "c"}.setup .p{position:static}.preview{min-height:0}.preview canvas{max-height:52vh}}
-@media(max-width:600px){.logo{font-size:23px;gap:6px}.mark{width:44px;height:38px}.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.th .im{height:92px}.th img{max-height:92px}.th span{font-size:12px}nav button{padding:6px 9px;font-size:14px}nav button b{display:none}.canvasWrap{padding:12px;min-height:0}#cv{max-height:64vh}}
+@media(max-width:600px){.logo{font-size:23px;gap:6px}.mark{width:44px;height:38px}.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.th .im{height:92px}.th img{max-height:92px}.th span{font-size:12px}nav button{padding:6px 9px;font-size:14px}nav button b{display:none}.canvasWrap{padding:12px;min-height:0}#cv{max-height:38vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{max-width:100%;max-height:98vh;display:block;margin:0 auto}}
 </style>
@@ -489,7 +508,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 <!-- 3 STUDIO -->
 <section class="screen" id="s-studio">
   <div class="studio">
-    <div>
+    <div class="stuL">
       <div class="toolbar">
         <button class="btn alt sm" data-go="booth">← Back to snap</button>
         <button class="btn alt sm" id="undo">Undo</button>
@@ -1096,7 +1115,9 @@ $('#undo').onclick=()=>{if(!past.length)return;future.push(snap());restore(past.
 $('#redo').onclick=()=>{if(!future.length)return;past.push(snap());restore(future.pop())};
 $('#clearDeco').onclick=()=>{if(!S.objs.length&&!S.strokes.length)return;commit();S.objs=[];S.strokes=[];S.sel=null;selUI();redraw();toast('Decorations cleared · Undo brings them back')};
 let kDisp=1;
-function fitCanvas(){const g=geom(L());const box=cv.parentElement;const avW=box.clientWidth-44,avH=window.innerHeight*.84;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
+const hdrH=()=>{const h=document.querySelector('header');return h?h.offsetHeight:72};
+const setHH=()=>document.documentElement.style.setProperty('--hh',hdrH()+'px');setHH();addEventListener('resize',setHH);
+function fitCanvas(){const g=geom(L());const box=cv.parentElement;const mob=innerWidth<=900,avW=box.clientWidth-(mob?20:44),avH=mob?innerHeight*.38:innerHeight-hdrH()-200;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
 let rq=0;function redraw(){if(cur!='studio')return;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render(cv,kDisp,{ui:true})})}
 window.addEventListener('resize',()=>{if(cur=='studio')fitCanvas()});
 const pt=e=>{const r=cv.getBoundingClientRect(),g=geom(L());return[(e.clientX-r.left)*g.W/r.width,(e.clientY-r.top)*g.H/r.height]};
@@ -1121,6 +1142,7 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);
 const end=()=>{if(drag&&drag.m=='mv'&&!drag.moved)past.pop();drag=null;cv.style.cursor=''};
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 function addObj(o){commit();const g=geom(L());o.id=uid++;o.x=o.x??g.W/2+(Math.random()-.5)*g.W*.4;o.y=o.y??g.H*.25+Math.random()*g.H*.5;o.r=o.r??(Math.random()-.5)*.4;o.s=o.s??(g.W>700?1.9:1.4);S.objs.push(o);S.sel=o.id;S.penOn=false;$('#penOn').checked=false;cv.classList.remove('pen');selUI();redraw()}
+document.addEventListener('pointerdown',e=>{if(cur!='studio'||!S.sel)return;if(e.target.closest('#cv,.panel,.modal,#printer'))return;S.sel=null;selUI();redraw()});
 function delSel(){if(!S.sel)return;commit();S.objs=S.objs.filter(o=>o.id!=S.sel);S.sel=null;selUI();redraw()}
 const selObj=()=>S.objs.find(o=>o.id==S.sel);
 function selUI(){const o=selObj();$('#selbar').classList.toggle('on',!!o);if(!o){$('#tHint').textContent='Select a text on the strip to edit it.';return}
