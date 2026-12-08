@@ -277,7 +277,7 @@ video.mir{transform:scaleX(-1)}
  .save .pv{position:sticky;top:calc(var(--hh) + 12px)}
  .save .pv img,#liveCv{max-height:calc(100vh - var(--hh) - 90px)}
 }
-@media(max-width:900px){
+@media(max-width:700px){
  .canvasWrap{position:sticky;top:var(--hh);z-index:6;min-height:0;padding:10px;border-radius:0 0 24px 24px;box-shadow:0 12px 18px -14px #3a2e2866}
  #cv{max-height:38vh}
  .stuL{display:contents}
@@ -408,7 +408,9 @@ html[data-skin=daisy] #splash .b1{background:#fff2a8}html[data-skin=daisy] #spla
 .toast:not(.on){visibility:hidden}.toast.on{transform:translateX(-50%) translateY(0)}
 #printArea{display:none}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
-@media(max-width:900px){.studio,.booth,.save{grid-template-columns:minmax(0,1fr)}.panel{position:static}
+@media(max-width:700px){.studio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.save{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.booth{grid-template-columns:minmax(0,1fr)}.panel{position:static}
 .setup{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "c"}.setup .p{position:static}.preview{min-height:0}.preview canvas{max-height:52vh}}
 @media(max-width:600px){.logo{font-size:23px;gap:6px}.mark{width:44px;height:38px}.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.th .im{height:92px}.th img{max-height:92px}.th span{font-size:12px}nav button{padding:6px 9px;font-size:14px}nav button b{display:none}.canvasWrap{padding:12px;min-height:0}#cv{max-height:38vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -476,6 +478,26 @@ html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas
 .shots>*{box-sizing:border-box;width:100%;min-width:0;margin:0}
 button.shot{padding:0}
 @media (max-width:1180px){.lhide{display:none}}
+@media(min-width:701px) and (max-width:900px){
+ .studio{grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:16px}
+ .stuL{position:sticky;top:calc(var(--hh) + 12px)}
+ #cv{max-height:calc(100vh - var(--hh) - 190px)}
+ .save{grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr);gap:18px}
+ .save .pv{position:sticky;top:calc(var(--hh) + 12px)}
+ .save .pv img,#liveCv{max-height:calc(100vh - var(--hh) - 90px)}
+ .stuL~.panel .tabs{gap:0}.stuL~.panel .tabs button{padding:8px 9px;font-size:14.5px}
+ .stuL .mgone{display:none!important}.stuL .mhide{display:none}
+ .stuL .toolbar{gap:6px;flex-wrap:nowrap;justify-content:center}
+ .stuL .toolbar .savestate span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media(min-width:601px) and (max-width:860px){
+ .hd{gap:8px}nav{gap:0}nav button{padding:6px 7px;font-size:14px}
+ .skin button{padding-inline:10px}
+}
+@media(min-width:601px) and (max-width:760px){
+ nav button{padding:6px 4px;font-size:13px}nav button b{margin-inline-end:3px}
+ .skin button{padding-inline:8px}.hd{gap:4px}
+}
 .mthemes{max-height:none!important;overflow:visible!important}
 </style>
 </head>
@@ -1257,7 +1279,7 @@ $('#clearDeco').onclick=()=>{if(!S.objs.length&&!S.strokes.length)return;commit(
 let kDisp=1;
 const hdrH=()=>{const h=document.querySelector('header');return h?h.offsetHeight:72};
 const setHH=()=>document.documentElement.style.setProperty('--hh',hdrH()+'px');setHH();addEventListener('resize',setHH);
-function fitCanvas(){const g=geom(L());const box=cv.parentElement;const mob=innerWidth<=900,avW=box.clientWidth-(mob?20:44),avH=mob?innerHeight*(innerHeight<740?.3:.38):innerHeight-hdrH()-200;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
+function fitCanvas(){const g=geom(L());const box=cv.parentElement;const mob=innerWidth<=700,avW=box.clientWidth-(mob?20:44),avH=mob?innerHeight*(innerHeight<740?.3:.38):innerHeight-hdrH()-200;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
 let rq=0;function redraw(){if(window.schedSave)schedSave();if(cur!='studio')return;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render(cv,kDisp,{ui:true})})}
 window.addEventListener('resize',()=>{if(cur=='studio')fitCanvas()});
 const pt=e=>{const r=cv.getBoundingClientRect(),g=geom(L());return[(e.clientX-r.left)*g.W/r.width,(e.clientY-r.top)*g.H/r.height]};
