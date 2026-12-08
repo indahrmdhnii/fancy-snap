@@ -358,6 +358,7 @@ input[type=range]{accent-color:#e0a52a;width:100%;height:28px}
 .skin{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:3px;box-shadow:inset 0 2px 4px #0000000f}
 .skin button,.sndb{border:0;background:none;border-radius:99px;padding:5px 11px;cursor:pointer;font-weight:600;font-size:14px;color:var(--soft);min-height:36px}
 .skin button[aria-pressed=true]{background:linear-gradient(180deg,var(--pk1),var(--pk2));color:#4a2433;box-shadow:0 2px 0 var(--pkd)}
+.ni{display:none}
 .sndb{border:1.5px solid var(--line);background:var(--card);min-width:40px;display:grid;place-items:center;color:var(--ink)}
 .sndb[aria-pressed=false]{opacity:.55}
 html[data-skin=daisy]{--bg:light-dark(#fffdf2,#1a1c13);--card:light-dark(#ffffff,#25281c);--ink:light-dark(#34422a,#f2f5e4);--soft:light-dark(#76805a,#bdc5a0);--line:light-dark(#e4e8c6,#3d442e);--acc:light-dark(#4f6b34,#ffd35c);--onacc:light-dark(#fffdf2,#24210f);--sky:light-dark(#eef6dc,#262e1c);--sage:light-dark(#e5f1d2,#24301b);--lilac:light-dark(#fff6d0,#33301a);--peach:light-dark(#fff1c8,#3a3320)}
@@ -412,6 +413,29 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 @media(max-width:600px){.logo{font-size:23px;gap:6px}.mark{width:44px;height:38px}.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.th .im{height:92px}.th img{max-height:92px}.th span{font-size:12px}nav button{padding:6px 9px;font-size:14px}nav button b{display:none}.canvasWrap{padding:12px;min-height:0}#cv{max-height:38vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{max-width:100%;max-height:98vh;display:block;margin:0 auto}}
+@media(max-width:600px){
+ .hd{flex-wrap:nowrap;gap:8px;padding-block:8px}
+ .tools{flex:none;gap:4px}
+ .skin button{padding:4px 9px;font-size:12.5px;min-height:32px}
+ .sndb{min-width:34px;min-height:34px;padding:0}
+ header{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);box-shadow:0 -8px 20px -12px #3a2e2840}
+ nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 0;border:0;border-radius:14px;font-size:11px;font-weight:600;line-height:1.1;white-space:nowrap}
+ nav button b{display:none}
+ .ni{display:grid;place-items:center;width:40px;height:28px;border-radius:99px;transition:background .2s}
+ nav button[aria-current=true]{background:none;color:var(--ink)}
+ nav button[aria-current=true] .ni{background:linear-gradient(180deg,var(--pk1),var(--pk2));color:#4a2433;box-shadow:0 2px 0 var(--pkd)}
+ nav button:disabled{opacity:.35}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .hd{justify-content:center}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .stage{padding:10px;border-radius:24px}
+ .stage .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding-top:10px}
+ .stage .bar .btn{padding:8px 10px;font-size:14px;min-height:44px;line-height:1.15}
+ .nocam{padding:10px 14px;font-size:13px;line-height:1.35}.nocam b{font-size:16px;margin-bottom:4px}
+ .toast{font-size:14px;padding:10px 18px}
+ .pr-acts .btn{font-size:15px;padding:10px 18px}
+}
 </style>
 </head>
 <body>
@@ -451,12 +475,12 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 <header><div class="wrap hd">
   <div class="tools"><div class="skin" role="group" aria-label="Website theme"><button data-skin="pastel" aria-pressed="true">Default</button><button data-skin="daisy" aria-pressed="false">Daisy</button></div><button class="sndb" id="sndBtn" aria-pressed="true" aria-label="Click sounds"></button></div>
   <nav aria-label="Steps">
-    <button data-go="layout"><b>1</b>Layout</button>
-    <button data-go="setup"><b>2</b>Frame</button>
-    <button data-go="booth"><b>3</b>Snap</button>
-    <button data-go="studio" id="navStudio" disabled><b>4</b>Decorate</button>
-    <button data-go="save" id="navSave" disabled><b>5</b>Save</button>
-    <button data-go="gallery">Gallery</button>
+    <button data-go="layout"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="8" rx="2"/><rect x="13" y="3" width="7" height="8" rx="2"/><rect x="4" y="13" width="7" height="8" rx="2"/><rect x="13" y="13" width="7" height="8" rx="2"/></svg></i><b>1</b>Layout</button>
+    <button data-go="setup"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 6.5h6M9 11h6M9 15.5h6"/></svg></i><b>2</b>Frame</button>
+    <button data-go="booth"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><b>3</b>Snap</button>
+    <button data-go="studio" id="navStudio" disabled><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4 1.2 5.1L12 15.3 7.8 18l1.2-5.1-4-3.4 5.1-1.9z"/></svg></i><b>4</b>Decorate</button>
+    <button data-go="save" id="navSave" disabled><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></i><b>5</b>Save</button>
+    <button data-go="gallery"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10.5" r="1.8"/><path d="m21 16-5-4.5L7 20"/></svg></i>Gallery</button>
   </nav>
 </div></header>
 
@@ -656,7 +680,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 <div id="printer" hidden role="dialog" aria-modal="true" aria-label="Your strip is printing">
   <div class="pr-box"><div class="pr-top"><span class="pr-lights" aria-hidden="true"><i></i><i></i><i></i></span><b id="prTxt">printing your strip</b></div><div class="pr-slot"></div></div>
   <div class="pr-out"><div class="pr-paper"><canvas id="prCv"></canvas></div></div>
-  <div class="pr-acts"><button class="btn" id="prGo">Decorate →</button><button class="btn alt" id="prAgain">Retake some</button></div>
+  <div class="pr-acts"><button class="btn" id="prGo">Save my strip</button><button class="btn alt" id="prAgain">Keep decorating</button></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
 </div>
 <div id="printArea"><img id="printImg" alt=""></div>
@@ -1063,9 +1087,10 @@ function go(id){if(id=='layout'){if(cur!='setup')go('setup');openLay();return}
  if(id=='studio'&&!S.photos.some(Boolean)){toast('Snap or upload at least one photo first');id='booth'}
  if(id=='save'&&!S.photos.some(Boolean))id='booth';
  if(stopPv){stopPv();stopPv=null}
- cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==id));
+ const prev=cur;cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==id));{const nv=$('nav'),nb=$('nav button[aria-current=true]');if(nv&&nb&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=nb.offsetLeft-nv.clientWidth/2+nb.offsetWidth/2}
  if(id=='booth')startCam();else stopCam();
- if(id=='setup')drawSetup();if(id=='studio'){syncStudio();fitCanvas()}if(id=='save')makeFinal();if(id=='gallery')drawGallery();
+ const from=prev;
+ if(id=='setup')drawSetup();if(id=='studio'){syncStudio();fitCanvas()}if(id=='save'){makeFinal();if(from=='studio')printOut()}if(id=='gallery')drawGallery();
  try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo({top:0})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(b.dataset.go)});
 const updNav=()=>{const has=S.photos.some(Boolean);$('#navStudio').disabled=!has;$('#navSave').disabled=!has;$('#toStudio').disabled=!has};
@@ -1121,14 +1146,15 @@ async function shootSeries(idx){if(busy||!stream)return;busy=true;$('#shoot').di
   const big=grab();fr.push(grabS(big));setPhoto(i,big,fr);
   for(let k=0;k<5;k++){await sleep(90);add()}await sleep(250)}
  cnt.innerHTML='';busy=false;$('#shoot').disabled=false;const full=S.photos.slice(0,n).filter(Boolean).length>=n;
- if(full&&(!was||idx.length==n))printOut();else if(full)toast('All done! Tap Decorate to make it cute')}
-function setPhoto(i,cv,frames){if(S.photos[i])lcache.delete(S.photos[i].id);S.photos[i]={id:uid++,cv,frames};renderShots();updNav()}
-function renderShots(){const n=L().n;let h='';for(let i=0;i<n;i++){const p=S.photos[i];h+=p?`<div class="shot done"><img alt="Shot ${i+1}" src="${p.cv.toDataURL('image/jpeg',.7)}" style="filter:${FI(S.filter).css}"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button data-re="${i}">${stream?'retake':'replace'}</button></div>`:`<button class="shot empty" data-add="${i}" aria-label="Add photo ${i+1}"><b>${i+1}</b><small>add photo</small></button>`}
+ if(full)toast('All done! Tap Decorate to make it cute')}
+function freePhoto(p){if(!p)return;const e=lcache.get(p.id);if(e)e.a.forEach(c=>c.width=c.height=0);lcache.delete(p.id);(p.frames||[]).forEach(c=>c.width=c.height=0)}
+function setPhoto(i,cv,frames,up){freePhoto(S.photos[i]);S.photos[i]={id:uid++,cv,frames,up:!!up};renderShots();updNav()}
+function renderShots(){const n=L().n;let h='';for(let i=0;i<n;i++){const p=S.photos[i];h+=p?`<div class="shot done"><img alt="Shot ${i+1}" src="${thumbOf(p)}" style="filter:${FI(S.filter).css}"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button data-re="${i}">${stream&&!p.up?'retake':'replace'}</button></div>`:`<button class="shot empty" data-add="${i}" aria-label="Add photo ${i+1}"><b>${i+1}</b><small>add photo</small></button>`}
  $('#shots').innerHTML=h;const got=S.photos.slice(0,n).filter(Boolean).length,left=n-got;
  $('#shotInfo').innerHTML=`<b>${got}</b> / ${n} photos`;$('#shotBar').style.width=(got/n*100)+'%';$('#vpill').textContent=`${got} / ${n}`;$('#vpill').classList.toggle('full',left==0);
  $('#shotMsg').textContent=left==0?'All filled! Tap Decorate to continue.':got==0?`Add ${n} photo${n>1?'s':''}: snap them or upload from your phone.`:`${left} more to go. You can also decorate now and leave the rest blank.`;
  $('#shotMsg').classList.toggle('full',left==0);const ts=$('#toStudio');ts.classList.toggle('ready',left==0);ts.textContent=left==0||got==0?'Decorate →':`Decorate (${got}/${n}) →`;$('#shoot').setAttribute('aria-label',got>=n?'Retake all':'Start shooting');updNav()}
-$('#shots').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){upTarget=+a.dataset.add;$('#file').click();return}const b=e.target.closest('[data-re]');if(!b)return;const i=+b.dataset.re;if(stream)shootSeries([i]);else{upTarget=i;$('#file').click()}});
+$('#shots').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){upTarget=+a.dataset.add;$('#file').click();return}const b=e.target.closest('[data-re]');if(!b)return;const i=+b.dataset.re,ph=S.photos[i];if(stream&&ph&&!ph.up)shootSeries([i]);else{upTarget=i;$('#file').click()}});
 $('#shoot').onclick=()=>{const n=L().n;let idx=[];for(let i=0;i<n;i++)if(!S.photos[i])idx.push(i);if(!idx.length)idx=[...Array(n).keys()];shootSeries(idx)};
 $('#flipCam').onclick=()=>{S.facing=S.facing=='user'?'environment':'user';S.mirror=S.facing=='user';$('#mirror').checked=S.mirror;vid.classList.toggle('mir',S.mirror);stopCam();startCam()};
 $('#mirror').onchange=e=>{S.mirror=e.target.checked;vid.classList.toggle('mir',S.mirror)};
@@ -1143,11 +1169,18 @@ $('#bfilters').onclick=e=>{const b=e.target.closest('[data-bf]');if(!b)return;S.
 /* uploads */
 let upTarget=null;
 $('#upBtn').onclick=()=>{upTarget=null;$('#file').click()};
-const fileToCanvas=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u});
-$('#file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const n=L().n,was=S.photos.slice(0,n).filter(Boolean).length>=n;
- if(upTarget!=null){const c=await fileToCanvas(fs[0]);if(c)setPhoto(upTarget,c)}
- else{let i=0;for(const f of fs){while(i<n&&S.photos[i])i++;if(i>=n){i=0;while(i<n&&S.photos[i]&&fs.length<=n)i++;if(i>=n)break}const c=await fileToCanvas(f);if(c)setPhoto(i,c);i++}}
- upTarget=null;if(cur=='studio'){renderFl();redraw()}else{const n2=L().n,g2=S.photos.slice(0,n2).filter(Boolean).length;if(g2>=n2&&!was)printOut();else toast(g2>=n2?'All photos in! Tap Decorate':`${g2} of ${n2} photos added`)}};
+const fileToCanvas=async f=>{const fit=(src,w,h)=>{const sc=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c};
+ if(window.createImageBitmap){try{const bm=await createImageBitmap(f,{imageOrientation:'from-image'});const c=fit(bm,bm.width,bm.height);bm.close&&bm.close();return c}catch(e){}}
+ return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=fit(im,im.width,im.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})};
+const thumbOf=p=>{if(!p.th){const w=320,h=Math.round(p.cv.height*w/p.cv.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(p.cv,0,0,w,h);p.th=c.toDataURL('image/jpeg',.78)}return p.th};
+$('#file').onchange=async e=>{const fs=[...e.target.files].filter(f=>!f.type||f.type.startsWith('image/'));e.target.value='';if(!fs.length)return;const n=L().n;
+ if(upTarget!=null){const c=await fileToCanvas(fs[0]);if(c)setPhoto(upTarget,c,null,true);upTarget=null;if(cur=='studio'){renderFl();redraw()}return}
+ let free=[];for(let k=0;k<n;k++)if(!S.photos[k])free.push(k);if(!free.length)free=[...Array(n).keys()];
+ const use=fs.slice(0,free.length),extra=fs.length-use.length;
+ for(let k=0;k<use.length;k++){if(use.length>1&&cur!='studio')toast(`Adding photo ${k+1} of ${use.length}…`);const c=await fileToCanvas(use[k]);if(c)setPhoto(free[k],c,null,true);await new Promise(r=>setTimeout(r,0))}
+ upTarget=null;if(cur=='studio'){renderFl();redraw()}
+ const g2=S.photos.slice(0,n).filter(Boolean).length;
+ toast(extra>0?`This layout holds ${n} photos, so ${extra} ${extra>1?'were':'was'} left out`:g2>=n?'All photos in! Tap Decorate':`${g2} of ${n} photos added`)};
 
 /* ---------- studio ---------- */
 const cv=$('#cv');let past=[],future=[];
@@ -1286,12 +1319,12 @@ function printOut(){const m=$('#printer'),pc=$('#prCv'),g=geom(L()),dpr=Math.min
  prT.push(setTimeout(fin,3700));
  prT.push(setTimeout(()=>{if(!m.hidden&&hasLive())stopPr=liveLoop(pc,sc*dpr)},6500))}
 function closePr(){const m=$('#printer');m.hidden=true;m.classList.remove('run','dev');prT.forEach(clearTimeout);prT=[];if(stopPr){stopPr();stopPr=null}}
-$('#prGo').onclick=()=>{closePr();go('studio')};$('#prAgain').onclick=()=>closePr();
+$('#prGo').onclick=()=>closePr();$('#prAgain').onclick=()=>{closePr();go('studio')};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#printer').hidden)closePr()});
 
 /* ---------- save ---------- */
 let finalCv=null;
-function makeFinal(){S.sel=null;finalCv=document.createElement('canvas');render(finalCv,2);$('#finalImg').src=finalCv.toDataURL('image/jpeg',.9);
+function makeFinal(){S.sel=null;if(finalCv){finalCv.width=finalCv.height=0}finalCv=document.createElement('canvas');render(finalCv,2);$('#finalImg').src=finalCv.toDataURL('image/jpeg',.9);
  const lv=hasLive();$('#pvTog').hidden=!lv;setPv('photo');$('#dlLive').disabled=!lv;$('#liveMsg').textContent=lv?'Your photos move, boomerang style. Made for stories.':'Snap with the camera to make your photos move.'}
 let stopPv=null;
 function setPv(m){if(stopPv){stopPv();stopPv=null}const live=m=='live'&&hasLive();$$('#pvTog button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv==(live?'live':'photo')));
@@ -1309,12 +1342,19 @@ async function recordLive(){if(!window.MediaRecorder||!HTMLCanvasElement.prototy
  catch(e){toast('Couldn’t make the video this time.')}
  btn.disabled=false;btn.textContent='Video'}
 $('#dlLive').onclick=recordLive;
-const toBlob=(c,t='image/png',q)=>new Promise(r=>c.toBlob(r,t,q));
+const toBlob1=(c,t,q)=>new Promise(r=>{try{c.toBlob(b=>r(b),t,q)}catch(e){r(null)}});
+async function toBlob(c,t='image/png',q){let b=await toBlob1(c,t,q);if(b&&b.size)return b;
+ try{const d=c.toDataURL(t,q),bin=atob(d.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);if(u.length>100)return new Blob([u],{type:t})}catch(e){}
+ try{const c2=document.createElement('canvas');S.sel=null;render(c2,1);b=await toBlob1(c2,t,q);c2.width=c2.height=0;if(b&&b.size)return b}catch(e){}return null}
 const stamp=()=>{const d=new Date();return`photobooth-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`};
+const isTouch=matchMedia('(pointer:coarse)').matches;
 async function saveFile(blob,name){
+ if(!blob){toast('Couldn’t make the file. Close other tabs and try again.');return}
  if(IN_ART){if(!DL){toast('Saving isn’t available in this view. Try Save to gallery.');return}
   try{await DL.save({filename:name,data:blob});toast('Saved')}catch(e){if(e&&e.code=='declined')return;toast('Couldn’t save the file here.')}return}
- const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloaded')}
+ if(isTouch&&navigator.canShare){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name=='AbortError')return}}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Downloaded')}
+ catch(e){toast('This browser blocked the download. Open the page in Chrome or Safari.')}}
 $('#dlPng').onclick=async()=>{if(!finalCv)makeFinal();saveFile(await toBlob(finalCv),stamp()+'.png')};
 const PDFM=[['a4','A4, one big'],['a4x2','A4, two copies'],['4x6','4×6 in photo print']];
 $('#pdfModes').innerHTML=PDFM.map(([k,n])=>`<button class="chip" data-pm="${k}" aria-pressed="${k==S.pdf}">${n}</button>`).join('');
@@ -1338,7 +1378,8 @@ const tx=async(mode,fn)=>{const db=await dbP;if(!db)return null;return new Promi
 const gAll=async()=>{try{const r=await tx('readonly',s=>s.getAll());if(r)return r}catch(e){}return mem};
 const gPut=async it=>{try{if(await dbP){await tx('readwrite',s=>s.put(it));return true}}catch(e){}mem.push(it);return false};
 const gDel=async id=>{try{if(await dbP){await tx('readwrite',s=>s.delete(id));return}}catch(e){}mem=mem.filter(x=>x.id!=id)};
-$('#toGal').onclick=async()=>{if(!finalCv)makeFinal();const blob=await toBlob(finalCv,'image/jpeg',.92);const ok=await gPut({id:Date.now(),t:Date.now(),blob,theme:TH(S.theme).name});toast(ok?'Saved to your gallery':'Saved for this visit (browser storage is off)')};
+$('#toGal').onclick=async()=>{try{if(!finalCv)makeFinal();const blob=await toBlob(finalCv,'image/jpeg',.92);if(!blob){toast('Couldn’t make the image. Close other tabs and try again.');return}
+ const ok=await gPut({id:Date.now(),t:Date.now(),blob,theme:TH(S.theme).name});toast(ok?'Saved to your gallery':'Saved for this visit (browser storage is off)')}catch(e){toast('Couldn’t save to the gallery. Try again.')}};
 let urls=[];
 async function drawGallery(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const items=(await gAll()).sort((a,b)=>b.t-a.t);
  if(!items.length){$('#gal').innerHTML=`<div class="empty" style="grid-column:1/-1">${'<svg viewBox="0 0 100 100" aria-hidden="true">'+STK['Kawaii pals'][0][1].replace(/^<svg[^>]*>/,'')}<h2 style="margin-top:10px">No strips yet</h2><p>Snap your first one and tap Save to gallery.</p><button class="btn" data-go="booth">Go to the booth</button></div>`;return}
