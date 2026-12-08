@@ -498,6 +498,15 @@ button.shot{padding:0}
  nav button{padding:6px 4px;font-size:13px}nav button b{margin-inline-end:3px}
  .skin button{padding-inline:8px}.hd{gap:4px}
 }
+@media(min-width:601px) and (max-width:700px){nav button b{display:none}nav button{padding:6px 7px}}
+.shot button{inset:0;width:100%;height:100%;padding:5px;background:none;box-shadow:none;border-radius:0;display:flex;align-items:flex-end;justify-content:flex-end}
+.shot button span{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:99px;background:#fff;color:#4a1f33;font-size:13px;box-shadow:0 2px 4px #0003;transition:transform .15s}
+.shot button:hover span,.shot button:focus-visible span{transform:scale(1.06)}
+.shot .ok{z-index:1;pointer-events:none}
+@media(min-width:601px){
+ .toast{top:calc(var(--hh) + 14px);bottom:auto;transform:translateX(-50%) translateY(-24px);opacity:0;transition:transform .3s,opacity .3s}
+ .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+}
 .mthemes{max-height:none!important;overflow:visible!important}
 </style>
 </head>
@@ -1235,7 +1244,7 @@ async function shootSeries(idx){if(busy||!stream)return;busy=true;$('#shoot').di
  if(full)toast('All done! Tap Decorate to make it cute')}
 function freePhoto(p){if(!p)return;const e=lcache.get(p.id);if(e)e.a.forEach(c=>c.width=c.height=0);lcache.delete(p.id);(p.frames||[]).forEach(c=>c.width=c.height=0)}
 function setPhoto(i,cv,frames,up){freePhoto(S.photos[i]);S.photos[i]={id:uid++,cv,frames,up:!!up};renderShots();updNav()}
-function renderShots(){if(window.schedSave)schedSave();const n=L().n;let h='';for(let i=0;i<n;i++){const p=S.photos[i];h+=p?`<div class="shot done"><img alt="Shot ${i+1}" src="${thumbOf(p)}" style="filter:${FI(S.filter).css}"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button data-re="${i}">${stream&&!p.up?'retake':'replace'}</button></div>`:`<button class="shot empty" data-add="${i}" aria-label="Add photo ${i+1}"><b>${i+1}</b><small>add photo</small></button>`}
+function renderShots(){if(window.schedSave)schedSave();const n=L().n;let h='';for(let i=0;i<n;i++){const p=S.photos[i];h+=p?`<div class="shot done"><img alt="Shot ${i+1}" src="${thumbOf(p)}" style="filter:${FI(S.filter).css}"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button data-re="${i}" aria-label="${stream&&!p.up?'Retake':'Replace'} photo ${i+1}"><span>${stream&&!p.up?'retake':'replace'}</span></button></div>`:`<button class="shot empty" data-add="${i}" aria-label="Add photo ${i+1}"><b>${i+1}</b><small>add photo</small></button>`}
  $('#shots').innerHTML=h;const got=S.photos.slice(0,n).filter(Boolean).length,left=n-got;
  $('#shotInfo').innerHTML=`<b>${got}</b> / ${n} photos`;$('#shotBar').style.width=(got/n*100)+'%';$('#vpill').textContent=`${got} / ${n}`;$('#vpill').classList.toggle('full',left==0);
  $('#shotMsg').textContent=left==0?'All filled! Tap Decorate to continue.':got==0?`Add ${n} photo${n>1?'s':''}: snap them or upload from your phone.`:`${left} more to go. You can also decorate now and leave the rest blank.`;
