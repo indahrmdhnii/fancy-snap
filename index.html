@@ -463,6 +463,16 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
 #toys{z-index:0}
 html[data-skin=daisy] main{position:relative;z-index:1;pointer-events:none}
 html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas,video,.preview,.stage,.canvasWrap,.pv,.th,.gi,.shots,.stk,.chips,.themes,.myacts,.gsteps li,.plainBox,.tabs,.pane,.panel,.toolbar,.go,.empty){pointer-events:auto}
+@media(max-width:600px){
+ .mhide{display:none}.mgone{display:none!important}
+ .stuL .toolbar{flex-wrap:nowrap;justify-content:center;gap:6px;margin-bottom:8px}
+ .stuL .toolbar .btn{min-height:40px;padding:6px 14px;font-size:15px}
+ .stuL .toolbar .savestate{font-size:12px;padding:0 2px;min-height:40px}
+ .stuL .toolbar .savestate span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .psw button,.pcus{width:40px;height:40px}
+ .skin button{min-height:36px}.sndb{min-width:38px;min-height:38px}
+}
+@media(max-width:600px) and (max-height:740px){#cv{max-height:30vh}}
 </style>
 </head>
 <body>
@@ -547,9 +557,9 @@ html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas
         <div class="flash" id="flash"></div>
       </div>
       <div class="bar">
-        <button class="btn alt sm" id="upBtn">Upload photos</button>
+        <button class="btn alt sm" id="upBtn" aria-label="Upload photos">Upload<span class="mhide"> photos</span></button>
         <button class="shutter" id="shoot" aria-label="Start shooting"></button>
-        <button class="btn alt sm" id="flipCam">Flip camera</button>
+        <button class="btn alt sm" id="flipCam" aria-label="Flip camera">Flip<span class="mhide"> camera</span></button>
       </div>
     </div>
     <div class="side">
@@ -584,11 +594,11 @@ html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas
     <div class="stuL">
       <div class="toolbar">
         <span class="savestate" id="saveState" role="status" aria-live="polite" hidden><i></i><span>Saved on this device</span></span>
-        <button class="btn alt sm" data-go="booth">← Back to snap</button>
+        <button class="btn alt sm mgone" data-go="booth">← Back to snap</button>
         <button class="btn alt sm" id="undo">Undo</button>
         <button class="btn alt sm" id="redo">Redo</button>
-        <button class="btn alt sm" id="clearDeco">Clear decorations</button>
-        <button class="btn sm" data-go="save">Done, save it</button>
+        <button class="btn alt sm" id="clearDeco" aria-label="Clear decorations">Clear<span class="mhide"> decorations</span></button>
+        <button class="btn sm" data-go="save" aria-label="Done, save it">Done<span class="mhide">, save it</span></button>
       </div>
       <div class="canvasWrap"><canvas id="cv" aria-label="Your photo strip — drag stickers and text to move them"></canvas></div>
       <p class="hint" style="text-align:center">Drag to move · pull the round handle to resize and rotate · tap an empty slot to add a photo</p>
@@ -1129,7 +1139,7 @@ function go(id){if(id=='layout'){if(cur!='setup')go('setup');openLay();return}
  if(id=='studio'&&!S.photos.some(Boolean)){toast('Snap or upload at least one photo first');id='booth'}
  if(id=='save'&&!S.photos.some(Boolean))id='booth';
  if(stopPv){stopPv();stopPv=null}
- const prev=cur;cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==id));{const nv=$('nav'),nb=$('nav button[aria-current=true]');if(nv&&nb&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=nb.offsetLeft-nv.clientWidth/2+nb.offsetWidth/2}
+ toastEl.classList.remove('on');const prev=cur;cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==id));{const nv=$('nav'),nb=$('nav button[aria-current=true]');if(nv&&nb&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=nb.offsetLeft-nv.clientWidth/2+nb.offsetWidth/2}
  if(id=='booth')startCam();else stopCam();
  const from=prev;
  if(id=='setup')drawSetup();if(id=='studio'){syncStudio();fitCanvas()}if(id=='save'){makeFinal();if(from=='studio')printOut()}if(id=='gallery')drawGallery();
@@ -1243,7 +1253,7 @@ $('#clearDeco').onclick=()=>{if(!S.objs.length&&!S.strokes.length)return;commit(
 let kDisp=1;
 const hdrH=()=>{const h=document.querySelector('header');return h?h.offsetHeight:72};
 const setHH=()=>document.documentElement.style.setProperty('--hh',hdrH()+'px');setHH();addEventListener('resize',setHH);
-function fitCanvas(){const g=geom(L());const box=cv.parentElement;const mob=innerWidth<=900,avW=box.clientWidth-(mob?20:44),avH=mob?innerHeight*.38:innerHeight-hdrH()-200;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
+function fitCanvas(){const g=geom(L());const box=cv.parentElement;const mob=innerWidth<=900,avW=box.clientWidth-(mob?20:44),avH=mob?innerHeight*(innerHeight<740?.3:.38):innerHeight-hdrH()-200;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
 let rq=0;function redraw(){if(window.schedSave)schedSave();if(cur!='studio')return;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render(cv,kDisp,{ui:true})})}
 window.addEventListener('resize',()=>{if(cur=='studio')fitCanvas()});
 const pt=e=>{const r=cv.getBoundingClientRect(),g=geom(L());return[(e.clientX-r.left)*g.W/r.width,(e.clientY-r.top)*g.H/r.height]};
