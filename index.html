@@ -473,6 +473,10 @@ html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas
  .skin button{min-height:36px}.sndb{min-width:38px;min-height:38px}
 }
 @media(max-width:600px) and (max-height:740px){#cv{max-height:30vh}}
+.shots>*{box-sizing:border-box;width:100%;min-width:0;margin:0}
+button.shot{padding:0}
+@media (max-width:1180px){.lhide{display:none}}
+.mthemes{max-height:none!important;overflow:visible!important}
 </style>
 </head>
 <body>
@@ -557,9 +561,9 @@ html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas
         <div class="flash" id="flash"></div>
       </div>
       <div class="bar">
-        <button class="btn alt sm" id="upBtn" aria-label="Upload photos">Upload<span class="mhide"> photos</span></button>
+        <button class="btn alt sm" id="upBtn" aria-label="Upload photos"><span>Upload<span class="mhide"> photos</span></span></button>
         <button class="shutter" id="shoot" aria-label="Start shooting"></button>
-        <button class="btn alt sm" id="flipCam" aria-label="Flip camera">Flip<span class="mhide"> camera</span></button>
+        <button class="btn alt sm" id="flipCam" aria-label="Flip camera"><span>Flip<span class="mhide"> camera</span></span></button>
       </div>
     </div>
     <div class="side">
@@ -594,11 +598,11 @@ html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas
     <div class="stuL">
       <div class="toolbar">
         <span class="savestate" id="saveState" role="status" aria-live="polite" hidden><i></i><span>Saved on this device</span></span>
-        <button class="btn alt sm mgone" data-go="booth">← Back to snap</button>
+        <button class="btn alt sm mgone" data-go="booth" aria-label="Back to snap"><span>← Back<span class="lhide"> to snap</span></span></button>
         <button class="btn alt sm" id="undo">Undo</button>
         <button class="btn alt sm" id="redo">Redo</button>
-        <button class="btn alt sm" id="clearDeco" aria-label="Clear decorations">Clear<span class="mhide"> decorations</span></button>
-        <button class="btn sm" data-go="save" aria-label="Done, save it">Done<span class="mhide">, save it</span></button>
+        <button class="btn alt sm" id="clearDeco" aria-label="Clear decorations"><span>Clear<span class="mhide lhide"> decorations</span></span></button>
+        <button class="btn sm" data-go="save" aria-label="Done, save it"><span>Done<span class="mhide">, save it</span></span></button>
       </div>
       <div class="canvasWrap"><canvas id="cv" aria-label="Your photo strip — drag stickers and text to move them"></canvas></div>
       <p class="hint" style="text-align:center">Drag to move · pull the round handle to resize and rotate · tap an empty slot to add a photo</p>
