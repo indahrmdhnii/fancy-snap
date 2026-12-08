@@ -436,6 +436,33 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
  .toast{font-size:14px;padding:10px 18px}
  .pr-acts .btn{font-size:15px;padding:10px 18px}
 }
+
+/* status, prevention, guides */
+.savestate{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);min-height:36px;padding:0 6px}
+.savestate i{width:8px;height:8px;border-radius:50%;background:#9be38f;box-shadow:0 0 0 3px #9be38f40}
+.savestate.ing i{background:#ffd35c;box-shadow:0 0 0 3px #ffd35c40;animation:prBlink .6s infinite alternate}
+.savestate.err i{background:#e8475f;box-shadow:0 0 0 3px #e8475f40}
+.btn.warn{background:linear-gradient(180deg,#ff9a9a,#ef6b6b)!important;color:#fff!important;box-shadow:0 4px 0 #c74848!important}
+.btn[disabled]{cursor:progress}
+.camload{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#f6eee2;font-weight:600;pointer-events:none}
+.camload[hidden]{display:none}
+.camload i{width:34px;height:34px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#ffb3c7;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nocam .btn{margin-top:12px}
+.guide-ov{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;transition:opacity .3s}
+.guide-ov[hidden]{display:none}
+.guide-ov i{width:34%;height:62%;border:2.5px dashed #ffffffa8;border-radius:50% 50% 46% 46%;box-shadow:0 0 0 999px #00000014}
+.guide-ov span{position:absolute;bottom:8%;font-size:13px;font-weight:600;color:#fff;background:#0005;padding:4px 12px;border-radius:99px}
+.vbox.shooting .guide-ov{opacity:.35}.vbox.shooting .guide-ov span{display:none}
+.count{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.count .cprog{font:600 15px Fredoka,sans-serif;color:#fff;background:#0007;padding:4px 14px;border-radius:99px;text-shadow:none}
+.count .pose{font:400 clamp(18px,4.4vw,26px) "Cherry Bomb One",sans-serif;font-style:normal;color:#b03a5b;background:#fff;padding:6px 18px;border-radius:99px;text-shadow:none;box-shadow:0 6px 14px -6px #0006;animation:popin .35s ease}
+.kbd{font-size:12.5px;color:var(--soft);margin-top:8px}
+.kbd kbd{font:600 12px Fredoka,sans-serif;background:var(--card);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 7px}
+@media(pointer:coarse){.kbd{display:none}}
+#toys{z-index:0}
+html[data-skin=daisy] main{position:relative;z-index:1;pointer-events:none}
+html[data-skin=daisy] main :is(.card,button,input,textarea,select,label,a,canvas,video,.preview,.stage,.canvasWrap,.pv,.th,.gi,.shots,.stk,.chips,.themes,.myacts,.gsteps li,.plainBox,.tabs,.pane,.panel,.toolbar,.go,.empty){pointer-events:auto}
 </style>
 </head>
 <body>
@@ -478,8 +505,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
     <button data-go="layout"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="8" rx="2"/><rect x="13" y="3" width="7" height="8" rx="2"/><rect x="4" y="13" width="7" height="8" rx="2"/><rect x="13" y="13" width="7" height="8" rx="2"/></svg></i><b>1</b>Layout</button>
     <button data-go="setup"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 6.5h6M9 11h6M9 15.5h6"/></svg></i><b>2</b>Frame</button>
     <button data-go="booth"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><b>3</b>Snap</button>
-    <button data-go="studio" id="navStudio" disabled><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4 1.2 5.1L12 15.3 7.8 18l1.2-5.1-4-3.4 5.1-1.9z"/></svg></i><b>4</b>Decorate</button>
-    <button data-go="save" id="navSave" disabled><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></i><b>5</b>Save</button>
+    <button data-go="studio" id="navStudio" disabled title="Add a photo first"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4 1.2 5.1L12 15.3 7.8 18l1.2-5.1-4-3.4 5.1-1.9z"/></svg></i><b>4</b>Decorate</button>
+    <button data-go="save" id="navSave" disabled title="Add a photo first"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></i><b>5</b>Save</button>
     <button data-go="gallery"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10.5" r="1.8"/><path d="m21 16-5-4.5L7 20"/></svg></i>Gallery</button>
   </nav>
 </div></header>
@@ -511,7 +538,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
     <div class="stage">
       <div class="vbox" id="vbox">
         <video id="vid" playsinline muted class="mir"></video>
-        <div class="nocam" id="nocam" hidden><b>Camera is sleeping</b><span id="nocamMsg">Allow camera access, or upload photos instead.</span></div>
+        <div class="nocam" id="nocam" hidden><b>Camera is sleeping</b><span id="nocamMsg">Allow camera access, or upload photos instead.</span><br><button class="btn sm" id="camRetry">Try again</button></div>
+        <div class="camload" id="camLoad" hidden><i></i>Waking up the camera…</div>
+        <div class="guide-ov" id="guideOv" hidden><i></i><span>fit your faces here</span></div>
         <div class="count" id="count"></div>
         <div class="vpill" id="vpill"></div>
         <div class="vfx" id="vfx"><span class="vst" id="vst"></span></div>
@@ -532,7 +561,11 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
         <div class="go" style="margin-top:16px"><button class="btn alt sm" data-go="setup">← Back to frame</button><button class="btn" id="toStudio" disabled>Decorate →</button><button class="btn alt sm" id="clearShots">Clear all</button></div>
       </div>
       <div class="card">
-        <span class="lbl" style="margin-top:0">Timer</span>
+        <span class="lbl" style="margin-top:0">Helpers</span>
+        <label class="tog"><input type="checkbox" id="optPose" checked> Pose ideas during the countdown</label>
+        <label class="tog"><input type="checkbox" id="optGuide" checked> Face guide on the camera</label>
+        <p class="kbd">Press <kbd>Space</kbd> to snap</p>
+        <span class="lbl">Timer</span>
         <div class="chips" id="timers"></div>
         <span class="lbl">Filter</span>
         <div class="chips" id="bfilters"></div>
@@ -550,6 +583,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
   <div class="studio">
     <div class="stuL">
       <div class="toolbar">
+        <span class="savestate" id="saveState" role="status" aria-live="polite" hidden><i></i><span>Saved on this device</span></span>
         <button class="btn alt sm" data-go="booth">← Back to snap</button>
         <button class="btn alt sm" id="undo">Undo</button>
         <button class="btn alt sm" id="redo">Redo</button>
@@ -639,7 +673,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
         <div class="card act" id="liveRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><div><h3>Live strip video</h3><p id="liveMsg">Your photos move, boomerang style. Made for stories.</p></div><button class="btn sm" id="dlLive">Video</button></div>
         <div class="card act" style="flex-wrap:wrap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><div><h3>PDF to print</h3><p>Pick a paper size.</p></div><button class="btn sm" id="dlPdf">PDF</button>
           <div class="chips" id="pdfModes" style="flex-basis:100%"></div></div>
-        <div class="card act"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><div><h3>Save to gallery</h3><p>Kept in this browser on this device.</p></div><button class="btn sm" id="toGal">Save</button></div>
+        <div class="card act"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><div><h3>Keep in booth gallery</h3><p>Stays in this browser. Find it under Gallery.</p></div><button class="btn sm" id="toGal">Keep</button></div>
+        <div class="card act" id="shareRow" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4m-7.4 6.8 7.4 4.4"/></svg></span><div><h3>Share</h3><p>Send straight to Instagram, WhatsApp and more.</p></div><button class="btn sm" id="shareBtn">Share</button></div>
         <div class="card act" id="printRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg></span><div><h3>Print now</h3><p>Opens your printer dialog.</p></div><button class="btn sm" id="printNow">Print</button></div>
       </div>
       <div class="go"><button class="btn alt" data-go="studio">← Keep decorating</button><button class="btn alt" id="newStrip">Start a new strip</button></div>
@@ -684,6 +719,13 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
   <canvas id="confetti" aria-hidden="true"></canvas>
 </div>
 <div id="printArea"><img id="printImg" alt=""></div>
+<div class="modal" id="resModal" hidden role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="mbox card" style="max-width:420px;text-align:center">
+    <h2 id="resTitle">Welcome back!</h2>
+    <p class="lead" id="resMsg" style="margin:8px auto 18px">Your last strip is still here.</p>
+    <div class="go" style="justify-content:center;position:static"><button class="btn" id="resGo">Continue my strip</button><button class="btn alt" id="resNew">Start fresh</button></div>
+  </div>
+</div>
 <div class="modal" id="layModal" hidden role="dialog" aria-modal="true" aria-labelledby="layTitle">
   <div class="mbox card">
     <span class="lbl" style="margin:0 0 6px"><b class="stepn">1</b> Step one</span>
@@ -1113,7 +1155,7 @@ function closeLay(){if(layModal.hidden)return;layModal.hidden=true;$$('nav butto
 $('#layNext').onclick=closeLay;
 layModal.addEventListener('click',e=>{if(e.target==layModal)closeLay()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!layModal.hidden)closeLay()});
-function drawSetup(){plainUI();render($('#pv'),1,{ph:!S.photos.some(Boolean)});$('#thTags').innerHTML=TAGS.map(([k,n])=>`<button class="chip" data-tag="${k}" aria-pressed="${k==tagF}">${n}</button>`).join('');themeCards($('#themes'));layButtons()}
+function drawSetup(){if(window.schedSave)schedSave();plainUI();render($('#pv'),1,{ph:!S.photos.some(Boolean)});$('#thTags').innerHTML=TAGS.map(([k,n])=>`<button class="chip" data-tag="${k}" aria-pressed="${k==tagF}">${n}</button>`).join('');themeCards($('#themes'));layButtons()}
 $('#thTags').onclick=e=>{const b=e.target.closest('[data-tag]');if(!b)return;tagF=b.dataset.tag;$$('#thTags .chip').forEach(x=>x.setAttribute('aria-pressed',x==b));themeCards($('#themes'))};
 function plainUI(){$$('.plainBox').forEach(b=>{b.hidden=S.theme!='plain';if(b.hidden)return;b.innerHTML=`<span class="lbl">Frame colour</span><div class="psw">${PLAIN_SW.map(c=>`<button data-pc="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${c==S.plain}"></button>`).join('')}<label class="pcus" aria-label="Any colour"><input type="color" value="${S.plain}"></label></div>`})}
 function setPlain(c){S.plain=c;for(const k in thumbs)if(k.startsWith('plain')||k.includes('plain'))delete thumbs[k];plainUI();if(cur=='setup')drawSetup();else{themeCards($('#mthemes'),true);redraw()}}
@@ -1121,7 +1163,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b
 document.addEventListener('input',e=>{if(e.target.closest('.pcus'))setPlain(e.target.value)});
 function setTheme(id){S.theme=id;const t=TH(id);S.filter=t.filter;bFilters();$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th==id));$('#customBox').hidden=id!='custom';plainUI();$('#cap').placeholder=t.cap;
  if(cur=='setup')render($('#pv'),1,{ph:!S.photos.some(Boolean)});else{renderFl();redraw()}}
-function setLayout(k){S.layout=k;{const n=$('#layNow');if(n)n.textContent=layLabel()}S.photos.length=Math.max(S.photos.length,0);$$('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay==k));
+function setLayout(k){{const had=S.photos.filter(Boolean).length,n=LAYOUTS[k].n;if(had>n&&k!=S.layout)toast(`This layout shows ${n} photo${n>1?'s':''}. The others are kept if you switch back.`)}S.layout=k;{const n=$('#layNow');if(n)n.textContent=layLabel()}S.photos.length=Math.max(S.photos.length,0);$$('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay==k));
  if(cur=='setup'){drawSetup()}else{themeCards($('#mthemes'),true);redraw()}renderShots()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-th]');if(t)setTheme(t.dataset.th);const l=e.target.closest('[data-lay]');if(l)setLayout(l.dataset.lay)});
 
@@ -1129,10 +1171,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-th]');if(t
 const vid=$('#vid');let stream=null,busy=false;
 async function startCam(){renderShots();if(stream)return;
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){noCam(IN_ART?'The camera can’t open inside this preview. Upload photos instead, or open the page in Chrome to use your camera.':'This browser has no camera access. Upload photos instead.');return}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:1280},height:{ideal:960}},audio:false});
+ $('#camLoad').hidden=false;$('#nocam').hidden=true;
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:1280},height:{ideal:960}},audio:false});$('#camLoad').hidden=true;
   if(cur!='booth'){stopCam();return}vid.srcObject=stream;await vid.play();$('#nocam').hidden=true;vid.hidden=false;$('#shoot').disabled=false;renderShots()}
- catch(e){noCam(IN_ART?'The camera can’t open inside this preview. Upload photos instead, or open the page in Chrome to use your camera.':'Camera access was blocked. Allow it in your browser’s address bar, or upload photos instead.')}}
-function noCam(m){$('#nocam').hidden=false;$('#nocamMsg').textContent=m;vid.hidden=true;$('#shoot').disabled=true}
+ catch(e){$('#camLoad').hidden=true;const n=e&&e.name;
+  if(S.facing=='environment'&&/NotFound|Overconstrained/.test(n)){S.facing='user';S.mirror=true;$('#mirror').checked=true;vid.classList.add('mir');toast('Only one camera on this device');return startCam()}
+  noCam(IN_ART?'The camera can’t open inside this preview. Upload photos instead, or open the page in Chrome to use your camera.':
+   !isSecureContext?'The camera only works on a secure (https) page. Upload photos instead.':
+   /NotFound|Overconstrained/.test(n)?'No camera was found on this device. Upload photos instead.':
+   /NotReadable|Abort|TrackStart/.test(n)?'Your camera is busy in another app. Close it, then tap Try again.':
+   'Camera access was blocked. Allow it in your browser’s address bar, then tap Try again. Or upload photos instead.')}}
+function noCam(m){$('#camLoad').hidden=true;$('#guideOv').hidden=true;$('#nocam').hidden=false;$('#nocamMsg').textContent=m;vid.hidden=true;$('#shoot').disabled=true}
 function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null}}
 function grab(){const w=Math.min(1280,vid.videoWidth),h=Math.round(vid.videoHeight*w/vid.videoWidth);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(S.mirror){x.translate(w,0);x.scale(-1,1)}x.drawImage(vid,0,0,w,h);return c}
 let actx=null;function beep(f,d,v=.15){if(!S.sound)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.stop(actx.currentTime+d)}catch(e){}}
@@ -1141,15 +1190,16 @@ function grabS(src){const sw=src?src.width:vid.videoWidth,sh=src?src.height:vid.
  if(src)x.drawImage(src,0,0,w,h);else{if(S.mirror){x.translate(w,0);x.scale(-1,1)}x.drawImage(vid,0,0,w,h)}return c}
 async function shootSeries(idx){if(busy||!stream)return;busy=true;$('#shoot').disabled=true;const cnt=$('#count'),n=L().n,was=S.photos.slice(0,n).filter(Boolean).length>=n;
  for(const i of idx){const fr=[];let rt=0;const add=()=>{const c=grabS();if(c){fr.push(c);if(fr.length>11&&rt)fr.shift()}};
-  for(let t=S.timer;t>0;t--){cnt.innerHTML=`<span>${t}</span>`;beep(880,.12);if(t==1)rt=setInterval(add,85);await sleep(1000)}clearInterval(rt);rt=0;cnt.innerHTML='';
+  const pose=S.poses?POSES[Math.floor(Math.random()*POSES.length)]:'';$('#vbox').classList.add('shooting');
+  for(let t=S.timer;t>0;t--){cnt.innerHTML=`${idx.length>1?`<small class="cprog">Photo ${idx.indexOf(i)+1} of ${idx.length}</small>`:''}<span>${t}</span>${pose?`<em class="pose">${pose}</em>`:''}`;beep(880,.12);if(t==1)rt=setInterval(add,85);await sleep(1000)}clearInterval(rt);rt=0;cnt.innerHTML='';
   const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');shutter();
   const big=grab();fr.push(grabS(big));setPhoto(i,big,fr);
   for(let k=0;k<5;k++){await sleep(90);add()}await sleep(250)}
- cnt.innerHTML='';busy=false;$('#shoot').disabled=false;const full=S.photos.slice(0,n).filter(Boolean).length>=n;
+ cnt.innerHTML='';busy=false;$('#shoot').disabled=false;$('#vbox').classList.remove('shooting');const full=S.photos.slice(0,n).filter(Boolean).length>=n;
  if(full)toast('All done! Tap Decorate to make it cute')}
 function freePhoto(p){if(!p)return;const e=lcache.get(p.id);if(e)e.a.forEach(c=>c.width=c.height=0);lcache.delete(p.id);(p.frames||[]).forEach(c=>c.width=c.height=0)}
 function setPhoto(i,cv,frames,up){freePhoto(S.photos[i]);S.photos[i]={id:uid++,cv,frames,up:!!up};renderShots();updNav()}
-function renderShots(){const n=L().n;let h='';for(let i=0;i<n;i++){const p=S.photos[i];h+=p?`<div class="shot done"><img alt="Shot ${i+1}" src="${thumbOf(p)}" style="filter:${FI(S.filter).css}"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button data-re="${i}">${stream&&!p.up?'retake':'replace'}</button></div>`:`<button class="shot empty" data-add="${i}" aria-label="Add photo ${i+1}"><b>${i+1}</b><small>add photo</small></button>`}
+function renderShots(){if(window.schedSave)schedSave();const n=L().n;let h='';for(let i=0;i<n;i++){const p=S.photos[i];h+=p?`<div class="shot done"><img alt="Shot ${i+1}" src="${thumbOf(p)}" style="filter:${FI(S.filter).css}"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button data-re="${i}">${stream&&!p.up?'retake':'replace'}</button></div>`:`<button class="shot empty" data-add="${i}" aria-label="Add photo ${i+1}"><b>${i+1}</b><small>add photo</small></button>`}
  $('#shots').innerHTML=h;const got=S.photos.slice(0,n).filter(Boolean).length,left=n-got;
  $('#shotInfo').innerHTML=`<b>${got}</b> / ${n} photos`;$('#shotBar').style.width=(got/n*100)+'%';$('#vpill').textContent=`${got} / ${n}`;$('#vpill').classList.toggle('full',left==0);
  $('#shotMsg').textContent=left==0?'All filled! Tap Decorate to continue.':got==0?`Add ${n} photo${n>1?'s':''}: snap them or upload from your phone.`:`${left} more to go. You can also decorate now and leave the rest blank.`;
@@ -1160,7 +1210,7 @@ $('#flipCam').onclick=()=>{S.facing=S.facing=='user'?'environment':'user';S.mirr
 $('#mirror').onchange=e=>{S.mirror=e.target.checked;vid.classList.toggle('mir',S.mirror)};
 $('#sound').onchange=e=>S.sound=e.target.checked;
 $('#toStudio').onclick=()=>go('studio');
-$('#clearShots').onclick=()=>{S.photos=[];cache.clear();renderShots()};
+$('#clearShots').onclick=e=>confirmTap(e.currentTarget,'Tap again to clear',()=>{S.photos.forEach(freePhoto);S.photos=[];cache.clear();renderShots();toast('All shots cleared')});
 $('#timers').innerHTML=[3,5,10].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t==S.timer}">${t} sec</button>`).join('');
 $('#timers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.timer=+b.dataset.t;$$('#timers .chip').forEach(x=>x.setAttribute('aria-pressed',x==b))};
 function bFilters(){$('#bfilters').innerHTML=FILTERS.map(f=>`<button class="chip" data-bf="${f.id}" aria-pressed="${f.id==S.filter}">${f.name}</button>`).join('');{const F=FI(S.filter),v=$('#vfx');v.classList.toggle('leak',!!F.leak);v.classList.toggle('stamp',!!F.stamp);$('#vst').textContent=yymmdd()}vid.style.filter=FI(S.filter).css;$$('#shots img').forEach(i=>i.style.filter=FI(S.filter).css)}
@@ -1173,14 +1223,14 @@ const fileToCanvas=async f=>{const fit=(src,w,h)=>{const sc=Math.min(1,1600/Math
  if(window.createImageBitmap){try{const bm=await createImageBitmap(f,{imageOrientation:'from-image'});const c=fit(bm,bm.width,bm.height);bm.close&&bm.close();return c}catch(e){}}
  return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=fit(im,im.width,im.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})};
 const thumbOf=p=>{if(!p.th){const w=320,h=Math.round(p.cv.height*w/p.cv.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(p.cv,0,0,w,h);p.th=c.toDataURL('image/jpeg',.78)}return p.th};
-$('#file').onchange=async e=>{const fs=[...e.target.files].filter(f=>!f.type||f.type.startsWith('image/'));e.target.value='';if(!fs.length)return;const n=L().n;
- if(upTarget!=null){const c=await fileToCanvas(fs[0]);if(c)setPhoto(upTarget,c,null,true);upTarget=null;if(cur=='studio'){renderFl();redraw()}return}
+$('#file').onchange=async e=>{const all=[...e.target.files],fs=all.filter(f=>!f.type||f.type.startsWith('image/'));e.target.value='';const notImg=all.length-fs.length;if(!fs.length){if(notImg)toast('That file isn’t a picture. Try a JPG or PNG.');return}const n=L().n;let bad=0;
+ if(upTarget!=null){const c=await fileToCanvas(fs[0]);if(c)setPhoto(upTarget,c,null,true);else toast('Couldn’t open that picture. Try another one.');upTarget=null;if(cur=='studio'){renderFl();redraw()}return}
  let free=[];for(let k=0;k<n;k++)if(!S.photos[k])free.push(k);if(!free.length)free=[...Array(n).keys()];
  const use=fs.slice(0,free.length),extra=fs.length-use.length;
- for(let k=0;k<use.length;k++){if(use.length>1&&cur!='studio')toast(`Adding photo ${k+1} of ${use.length}…`);const c=await fileToCanvas(use[k]);if(c)setPhoto(free[k],c,null,true);await new Promise(r=>setTimeout(r,0))}
+ for(let k=0;k<use.length;k++){if(use.length>1&&cur!='studio')toast(`Adding photo ${k+1} of ${use.length}…`);const c=await fileToCanvas(use[k]);if(c)setPhoto(free[k],c,null,true);else bad++;await new Promise(r=>setTimeout(r,0))}
  upTarget=null;if(cur=='studio'){renderFl();redraw()}
  const g2=S.photos.slice(0,n).filter(Boolean).length;
- toast(extra>0?`This layout holds ${n} photos, so ${extra} ${extra>1?'were':'was'} left out`:g2>=n?'All photos in! Tap Decorate':`${g2} of ${n} photos added`)};
+ toast(bad?`${bad} picture${bad>1?'s':''} couldn’t be opened. Try another one.`:notImg?`${notImg} file${notImg>1?'s were':' was'} skipped because ${notImg>1?'they aren’t':'it isn’t a'} picture${notImg>1?'s':''}`:extra>0?`This layout holds ${n} photos, so ${extra} ${extra>1?'were':'was'} left out`:g2>=n?'All photos in! Tap Decorate':`${g2} of ${n} photos added`)};
 
 /* ---------- studio ---------- */
 const cv=$('#cv');let past=[],future=[];
@@ -1194,7 +1244,7 @@ let kDisp=1;
 const hdrH=()=>{const h=document.querySelector('header');return h?h.offsetHeight:72};
 const setHH=()=>document.documentElement.style.setProperty('--hh',hdrH()+'px');setHH();addEventListener('resize',setHH);
 function fitCanvas(){const g=geom(L());const box=cv.parentElement;const mob=innerWidth<=900,avW=box.clientWidth-(mob?20:44),avH=mob?innerHeight*.38:innerHeight-hdrH()-200;const css=Math.min(avW/g.W,avH/g.H,1.2);kDisp=Math.max(.3,css*Math.min(window.devicePixelRatio||1,2));redraw()}
-let rq=0;function redraw(){if(cur!='studio')return;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render(cv,kDisp,{ui:true})})}
+let rq=0;function redraw(){if(window.schedSave)schedSave();if(cur!='studio')return;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render(cv,kDisp,{ui:true})})}
 window.addEventListener('resize',()=>{if(cur=='studio')fitCanvas()});
 const pt=e=>{const r=cv.getBoundingClientRect(),g=geom(L());return[(e.clientX-r.left)*g.W/r.width,(e.clientY-r.top)*g.H/r.height]};
 const ctxM=document.createElement('canvas').getContext('2d');
@@ -1370,16 +1420,17 @@ function makePdf(canvas,mode){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)ret
  return doc.output('blob')}
 $('#dlPdf').onclick=async()=>{if(!finalCv)makeFinal();const b=makePdf(finalCv,S.pdf);if(!b){toast('The PDF maker didn’t load. Check your connection and try again.');return}saveFile(b,stamp()+'.pdf')};
 $('#printNow').onclick=()=>{if(!finalCv)makeFinal();$('#printImg').src=finalCv.toDataURL('image/png');setTimeout(()=>{try{window.print()}catch(e){toast('Printing isn’t available here — use the PDF.')}},150)};
-$('#newStrip').onclick=()=>{S.photos=[];S.objs=[];S.strokes=[];S.caption='';$('#cap').value='';past=[];future=[];cache.clear();updNav();go('booth')};
+$('#newStrip').onclick=e=>confirmTap(e.currentTarget,'Tap again to start over',()=>newStripNow());
+function newStripNow(){S.photos.forEach(freePhoto);S.photos=[];S.objs=[];S.strokes=[];S.caption='';$('#cap').value='';past=[];future=[];cache.clear();updNav();clearSession();go('booth')}
 
 /* ---------- gallery (IndexedDB, fallback memory) ---------- */
-let mem=[];const dbP=new Promise(res=>{try{const r=indexedDB.open('bonbon-booth',1);r.onupgradeneeded=()=>r.result.createObjectStore('strips',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+let mem=[];const dbP=new Promise(res=>{try{const r=indexedDB.open('bonbon-booth',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('strips'))d.createObjectStore('strips',{keyPath:'id'});if(!d.objectStoreNames.contains('session'))d.createObjectStore('session')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
 const tx=async(mode,fn)=>{const db=await dbP;if(!db)return null;return new Promise((res,rej)=>{const t=db.transaction('strips',mode),st=t.objectStore('strips');const q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
 const gAll=async()=>{try{const r=await tx('readonly',s=>s.getAll());if(r)return r}catch(e){}return mem};
 const gPut=async it=>{try{if(await dbP){await tx('readwrite',s=>s.put(it));return true}}catch(e){}mem.push(it);return false};
 const gDel=async id=>{try{if(await dbP){await tx('readwrite',s=>s.delete(id));return}}catch(e){}mem=mem.filter(x=>x.id!=id)};
 $('#toGal').onclick=async()=>{try{if(!finalCv)makeFinal();const blob=await toBlob(finalCv,'image/jpeg',.92);if(!blob){toast('Couldn’t make the image. Close other tabs and try again.');return}
- const ok=await gPut({id:Date.now(),t:Date.now(),blob,theme:TH(S.theme).name});toast(ok?'Saved to your gallery':'Saved for this visit (browser storage is off)')}catch(e){toast('Couldn’t save to the gallery. Try again.')}};
+ const ok=await gPut({id:Date.now(),t:Date.now(),blob,theme:TH(S.theme).name});toast(ok?'Kept in your booth gallery. Find it under Gallery.':'Kept for this visit only (browser storage is off)')}catch(e){toast('Couldn’t save to the gallery. Try again.')}};
 let urls=[];
 async function drawGallery(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const items=(await gAll()).sort((a,b)=>b.t-a.t);
  if(!items.length){$('#gal').innerHTML=`<div class="empty" style="grid-column:1/-1">${'<svg viewBox="0 0 100 100" aria-hidden="true">'+STK['Kawaii pals'][0][1].replace(/^<svg[^>]*>/,'')}<h2 style="margin-top:10px">No strips yet</h2><p>Snap your first one and tap Save to gallery.</p><button class="btn" data-go="booth">Go to the booth</button></div>`;return}
@@ -1489,15 +1540,74 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest('button,.ch
   const o=sc.getBoundingClientRect(),r=$('#spScr').getBoundingClientRect();
   bt.style.transform=from;bt.offsetWidth;
   const kFull=Math.max(innerWidth/r.width,innerHeight/r.height)*1.12,k=Math.min(kFull,6),cx=r.left+r.width/2-o.left,cy=r.top+r.height/2-o.top;
-  if(reduce){sp.classList.add('zoom');document.body.classList.add('enter');setTimeout(()=>{sp.hidden=true;document.body.classList.remove('enter');if(cur=='setup')openLay()},500);return}
+  if(reduce){sp.classList.add('zoom');document.body.classList.add('enter');setTimeout(()=>{sp.hidden=true;document.body.classList.remove('enter');if(cur=='setup')(window.afterSplash||openLay)()},500);return}
   bt.style.transition='transform .95s cubic-bezier(.45,0,.25,1)';bt.style.transform=end;
   sc.style.transformOrigin=`${cx}px ${cy}px`;sc.style.transition='transform 1.3s cubic-bezier(.6,0,.85,.45) .15s';
   sc.style.transform=`translate(${innerWidth/2-o.left-cx}px,${innerHeight/2-o.top-cy}px) scale(${k})`;
   cv.style.width=r.width*k+'px';cv.style.height=r.height*k+'px';
   setTimeout(()=>{cv.classList.add('on');cv.animate([{transform:'translate(-50%,-50%) scale(1)',borderRadius:5*k+'px'},{transform:`translate(-50%,-50%) scale(${kFull/k})`,borderRadius:'0px'}],{duration:560,easing:'cubic-bezier(.15,.75,.3,1)',fill:'forwards'})},1450);
   setTimeout(()=>{sp.classList.add('zoom');document.body.classList.add('enter')},1900);
-  setTimeout(()=>{sp.hidden=true;document.body.classList.remove('enter');if(cur=='setup')openLay()},2400)};sg.onclick=close;
+  setTimeout(()=>{sp.hidden=true;document.body.classList.remove('enter');if(cur=='setup')(window.afterSplash||openLay)()},2400)};sg.onclick=close;
 })();
+
+/* ---------- helpers: confirm, busy, errors ---------- */
+function confirmTap(btn,msg,fn){if(btn.dataset.sure){clearTimeout(+btn.dataset.sure);delete btn.dataset.sure;btn.textContent=btn.dataset.lbl;btn.classList.remove('warn');fn();return}
+ btn.dataset.lbl=btn.textContent;btn.textContent=msg;btn.classList.add('warn');btn.dataset.sure=setTimeout(()=>{delete btn.dataset.sure;btn.textContent=btn.dataset.lbl;btn.classList.remove('warn')},3500)}
+async function busyBtn(btn,label,fn){if(btn.dataset.busy)return;btn.dataset.busy=1;const t=btn.textContent;btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=label;
+ try{await fn()}catch(e){toast('Something went wrong. Please try again.')}finally{delete btn.dataset.busy;btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent=t}}
+[['#dlPng','Saving…'],['#dlPdf','Making PDF…'],['#toGal','Keeping…']].forEach(([id,l])=>{const b=$(id),f=b.onclick;b.onclick=()=>busyBtn(b,l,f)});
+let lastErr=0;const softErr=()=>{if(Date.now()-lastErr<8000)return;lastErr=Date.now();toast('Something went wrong. Your work is saved, try again.')};
+addEventListener('error',e=>{if(e&&e.message)softErr()});addEventListener('unhandledrejection',()=>softErr());
+
+/* ---------- share ---------- */
+{const canFiles=()=>{try{return !IN_ART&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})}catch(e){return false}};
+ $('#shareRow').hidden=!canFiles();
+ $('#shareBtn').onclick=()=>busyBtn($('#shareBtn'),'Opening…',async()=>{if(!finalCv)makeFinal();const b=await toBlob(finalCv);if(!b){toast('Couldn’t make the image. Close other tabs and try again.');return}
+  const f=new File([b],stamp()+'.png',{type:'image/png'});try{await navigator.share({files:[f],title:'My photo strip'})}catch(e){if(e&&e.name=='AbortError')return;toast('Sharing didn’t work here, so it was downloaded instead.');saveFile(b,f.name)}})}
+
+/* ---------- booth helpers: poses, face guide, keys ---------- */
+const POSES=['Peace sign!','Finger heart','Big cheesy smile','Look surprised','Blow a kiss','Cheek squish','Wink!','Silly face','Look away and laugh','Hands like a flower','Chin on hands','Point at the camera','Back to back','Hug it out','Make a heart together','Cool sunglasses face'];
+S.poses=store.get('pb-pose','1')=='1';S.guide=store.get('pb-guide','1')=='1';$('#optPose').checked=S.poses;$('#optGuide').checked=S.guide;
+const guideUI=()=>{$('#guideOv').hidden=!(S.guide&&stream)};
+$('#optPose').onchange=e=>{S.poses=e.target.checked;store.set('pb-pose',S.poses?'1':'0')};
+$('#optGuide').onchange=e=>{S.guide=e.target.checked;store.set('pb-guide',S.guide?'1':'0');guideUI()};
+vid.addEventListener('playing',guideUI);
+$('#camRetry').onclick=()=>{stopCam();startCam()};
+let kbNav=false;addEventListener('pointerdown',()=>kbNav=false,true);addEventListener('keydown',e=>{if(e.key=='Tab')kbNav=true},true);
+document.addEventListener('keydown',e=>{const tg=document.activeElement&&document.activeElement.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg)||!layModal.hidden||!$('#printer').hidden||!$('#resModal').hidden)return;
+ if(cur=='booth'&&(e.code=='Space'||e.key==' ')&&!e.repeat){if(tg=='BUTTON'&&document.activeElement.id!='shoot'&&kbNav)return;e.preventDefault();if(stream&&!busy)$('#shoot').click();return}
+ if(cur=='studio'&&S.sel){const o=S.objs.find(x=>x.id==S.sel);if(!o)return;
+  if(e.key=='Escape'){S.sel=null;selUI();redraw();return}
+  const d=e.shiftKey?12:3,mv={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];if(mv){e.preventDefault();if(!e.repeat)commit();o.x+=mv[0];o.y+=mv[1];redraw()}}
+ if(cur=='save'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='s'){e.preventDefault();$('#dlPng').click()}});
+{const h=document.querySelector('.stuL .hint');if(h&&!matchMedia('(pointer:coarse)').matches)h.innerHTML+=' · <b>Delete</b> removes · <b>arrows</b> nudge · <b>Ctrl+Z</b> undo'}
+
+/* ---------- autosave & restore ---------- */
+const stEl=$('#saveState');let svT=0,svBad=false,restoring=false,sessLoaded=null;
+const setSt=(k,t)=>{stEl.hidden=false;stEl.className='savestate'+(k?' '+k:'');stEl.lastElementChild.textContent=t};
+const sx=async(mode,fn)=>{const db=await dbP;if(!db||!db.objectStoreNames.contains('session'))return undefined;return new Promise((res,rej)=>{const t=db.transaction('session',mode),st=t.objectStore('session');const q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
+const clearSession=()=>{clearTimeout(svT);sx('readwrite',st=>st.delete('cur')).catch(()=>{})};
+window.schedSave=()=>{if(restoring)return;clearTimeout(svT);if(S.photos.some(Boolean))setSt('ing','Saving…');svT=setTimeout(saveNow,1200)};
+async function saveNow(){clearTimeout(svT);if(restoring)return;try{
+ if(!S.photos.some(Boolean)&&!S.objs.length){await sx('readwrite',st=>st.delete('cur'));stEl.hidden=true;return}
+ const photos=[];for(const p of S.photos){if(!p){photos.push(null);continue}if(!p.blob)p.blob=await toBlob1(p.cv,'image/jpeg',.9);photos.push({b:p.blob,up:!!p.up})}
+ const d={v:1,t:Date.now(),layout:S.layout,theme:S.theme,filter:S.filter,adj:S.adj,objs:S.objs,strokes:S.strokes,caption:S.caption,showDate:S.showDate,showMark:S.showMark,plain:S.plain,mineFrame:S.mineFrame,custom:S.custom,cut:S.cut,photos};
+ const r=await sx('readwrite',st=>st.put(d,'cur'));if(r===undefined&&!(await dbP))throw 0;svBad=false;setSt('','Saved on this device')}
+ catch(e){svBad=true;setSt('err','Couldn’t autosave')}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&svT)saveNow()});
+addEventListener('beforeunload',e=>{if(S.photos.some(Boolean)&&(svBad||svT)){if(svT)saveNow();e.preventDefault();e.returnValue=''}});
+sx('readonly',st=>st.get('cur')).then(d=>{if(d&&d.photos&&d.photos.some(Boolean))sessLoaded=d}).catch(()=>{});
+window.afterSplash=()=>{if(!sessLoaded){openLay();return}const n=sessLoaded.photos.filter(Boolean).length,ago=Math.round((Date.now()-sessLoaded.t)/60000);
+ $('#resMsg').textContent=`Your last strip is still here: ${n} photo${n>1?'s':''}, saved ${ago<1?'just now':ago<60?ago+' min ago':ago<1440?Math.round(ago/60)+' h ago':Math.round(ago/1440)+' days ago'}.`;$('#resModal').hidden=false;setTimeout(()=>$('#resGo').focus(),50)};
+$('#resNew').onclick=()=>{$('#resModal').hidden=true;sessLoaded=null;clearSession();openLay()};
+$('#resGo').onclick=()=>busyBtn($('#resGo'),'Opening…',async()=>{const d=sessLoaded;restoring=true;
+ try{['layout','theme','filter','adj','objs','strokes','caption','showDate','showMark','plain','mineFrame','custom','cut'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});
+  if(!LAYOUTS[S.layout])S.layout='strip4';if(!THEMES.some(t=>t.id==S.theme))S.theme='plain';
+  S.photos=[];for(let i=0;i<d.photos.length;i++){const q=d.photos[i];if(!q||!q.b)continue;const c=await fileToCanvas(q.b);if(c)S.photos[i]={id:uid++,cv:c,up:!!q.up,blob:q.b}}
+  $('#cap').value=S.caption||'';$('#showDate').checked=S.showDate;$('#showMark').checked=S.showMark;if($('#cutOn'))$('#cutOn').checked=S.cut;if($('#mineFrame'))$('#mineFrame').checked=S.mineFrame;
+  setLayout(S.layout);bFilters();cache.clear()}finally{restoring=false}
+ $('#resModal').hidden=true;sessLoaded=null;updNav();go(S.photos.some(Boolean)?'studio':'booth');setSt('','Saved on this device')});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#resModal').hidden)$('#resNew').click()});
 }
 </script>
 </body>
