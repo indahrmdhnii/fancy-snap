@@ -1269,8 +1269,8 @@ const fileToCanvas=async f=>{const fit=(src,w,h)=>{const sc=Math.min(1,1600/Math
  return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=fit(im,im.width,im.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})};
 const thumbOf=p=>{if(!p.th){const w=320,h=Math.round(p.cv.height*w/p.cv.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(p.cv,0,0,w,h);p.th=c.toDataURL('image/jpeg',.78)}return p.th};
 $('#file').onchange=async e=>{const all=[...e.target.files],fs=all.filter(f=>!f.type||f.type.startsWith('image/'));e.target.value='';const notImg=all.length-fs.length;if(!fs.length){if(notImg)toast('That file isn’t a picture. Try a JPG or PNG.');return}const n=L().n;let bad=0;
- if(upTarget!=null){const c=await fileToCanvas(fs[0]);if(c)setPhoto(upTarget,c,null,true);else toast('Couldn’t open that picture. Try another one.');upTarget=null;if(cur=='studio'){renderFl();redraw()}return}
- let free=[];for(let k=0;k<n;k++)if(!S.photos[k])free.push(k);if(!free.length)free=[...Array(n).keys()];
+ if(upTarget!=null&&fs.length==1){const c=await fileToCanvas(fs[0]);if(c)setPhoto(upTarget,c,null,true);else toast('Couldn’t open that picture. Try another one.');upTarget=null;if(cur=='studio'){renderFl();redraw()}return}
+ let free=[];for(let k=0;k<n;k++)if(!S.photos[k])free.push(k);if(upTarget!=null&&upTarget<n){const t=upTarget;free=[t,...free.filter(k=>k>t),...free.filter(k=>k<t)]}if(!free.length)free=[...Array(n).keys()];
  const use=fs.slice(0,free.length),extra=fs.length-use.length;
  for(let k=0;k<use.length;k++){if(use.length>1&&cur!='studio')toast(`Adding photo ${k+1} of ${use.length}…`);const c=await fileToCanvas(use[k]);if(c)setPhoto(free[k],c,null,true);else bad++;await new Promise(r=>setTimeout(r,0))}
  upTarget=null;if(cur=='studio'){renderFl();redraw()}
